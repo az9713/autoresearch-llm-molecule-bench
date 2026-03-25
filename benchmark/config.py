@@ -52,6 +52,10 @@ MODEL_MAP: dict[str, str] = {
     "gemini-2.5-pro":    "gemini/gemini-2.5-pro-preview-05-06",
     "llama-4-maverick":  "together_ai/meta-llama/Llama-4-Maverick-17B-128E-Instruct-FP8",
     "llama-4-scout":     "together_ai/meta-llama/Llama-4-Scout-17B-16E-Instruct",
+    # Autoprompt loop models (cheap + capable, for autonomous prompt optimization)
+    "claude-haiku-4.5":  "anthropic/claude-haiku-4-5-20251001",   # default: hybrid reasoning
+    "gemini-flash-lite": "gemini/gemini-3.1-flash-lite-preview",   # fastest, cheapest
+    "gpt-5.4-nano":      "openai/gpt-5.4-nano-2026-03-17",        # OpenAI cheapest
 }
 
 # Models included in a default full benchmark run
@@ -76,6 +80,9 @@ COST_PER_1M_INPUT: dict[str, float] = {
     "gemini-2.5-pro":    1.25,
     "llama-4-maverick":  0.27,
     "llama-4-scout":     0.18,
+    "claude-haiku-4.5":  1.00,
+    "gemini-flash-lite": 0.25,
+    "gpt-5.4-nano":      0.20,
 }
 
 COST_PER_1M_OUTPUT: dict[str, float] = {
@@ -87,6 +94,9 @@ COST_PER_1M_OUTPUT: dict[str, float] = {
     "gemini-2.5-pro":    5.00,
     "llama-4-maverick":  0.27,
     "llama-4-scout":     0.18,
+    "claude-haiku-4.5":  5.00,
+    "gemini-flash-lite": 1.50,
+    "gpt-5.4-nano":      1.25,
 }
 
 # Rough token estimates per call

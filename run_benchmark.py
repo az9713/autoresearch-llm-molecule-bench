@@ -26,6 +26,9 @@ python run_benchmark.py --no-resume
 import argparse
 import sys
 
+from dotenv import load_dotenv
+load_dotenv()
+
 from benchmark.challenges import get_all_challenges
 from benchmark.config import DEFAULT_MODELS, MODEL_MAP
 from benchmark.runner import run_benchmark
