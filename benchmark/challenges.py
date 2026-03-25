@@ -178,12 +178,13 @@ CHALLENGES: list[Challenge] = [
         ),
         prompt=(
             "Design a bidentate N-donor ligand for Fe(II) with EXACTLY 22 heavy atoms.\n\n"
-            "Strategy: start from a bidentate N-donor scaffold and extend it to reach 22 atoms.\n"
-            "Example scaffold: 2,2'-bipyridine has 10 heavy atoms (C8N2) — add 12 more atoms as substituents.\n"
-            "Example scaffold: 1,10-phenanthroline has 12 heavy atoms (C12N2) — add 10 more atoms as substituents.\n\n"
+            "Use 2,2'-bipyridine as your core scaffold: c1ccnc(-c2ccccn2)c1\n"
+            "Bipyridine has exactly 12 heavy atoms (10 carbons + 2 nitrogens).\n"
+            "You must add EXACTLY 10 more heavy atoms as substituents on the bipyridyl rings.\n"
+            "Suggestion: add two n-pentyl chains (CCCCC), one on each ring — each pentyl = 5 carbons, 2×5 = 10 extra carbons → 12+10 = 22 total.\n\n"
             "Requirements:\n"
-            "  - EXACTLY 22 heavy atoms total (C + N + O + S + other non-H atoms)\n"
-            "  - Exactly 2 nitrogen atoms, both must be donor atoms (pyridine-type or amine, not nitro or charged)\n"
+            "  - EXACTLY 22 heavy atoms total\n"
+            "  - Exactly 2 nitrogen donor atoms (the bipyridyl nitrogens)\n"
             "  - Single connected molecule\n"
             f"{_FORMAT}"
         ),
