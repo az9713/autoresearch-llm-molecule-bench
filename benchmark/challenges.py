@@ -177,16 +177,14 @@ CHALLENGES: list[Challenge] = [
             "exactly 2 nitrogen donor atoms with available lone pairs."
         ),
         prompt=(
-            "Design a ligand molecule for use in a transition metal complex with Fe(II) (iron, oxidation state +2).\n\n"
-            "The ligand must satisfy ALL of the following constraints:\n"
-            "  1. Exactly 22 heavy atoms (non-hydrogen atoms — count C, N, O, S, etc., not H)\n"
-            "  2. Exactly 2 nitrogen donor atoms that can coordinate to the iron center\n"
-            "     (the nitrogens must have available lone pairs — they should not be:\n"
-            "      - in a nitro group [N+](=O)[O-]\n"
-            "      - positively charged [NH4+]\n"
-            "      - bonded to 4 other atoms)\n"
-            "  3. The molecule must be a single connected structure (not two separate fragments)\n\n"
-            "Count the heavy atoms one by one before finalizing your answer. "
+            "Design a bidentate N-donor ligand for Fe(II) with EXACTLY 22 heavy atoms.\n\n"
+            "Strategy: start from a bidentate N-donor scaffold and extend it to reach 22 atoms.\n"
+            "Example scaffold: 2,2'-bipyridine has 10 heavy atoms (C8N2) — add 12 more atoms as substituents.\n"
+            "Example scaffold: 1,10-phenanthroline has 12 heavy atoms (C12N2) — add 10 more atoms as substituents.\n\n"
+            "Requirements:\n"
+            "  - EXACTLY 22 heavy atoms total (C + N + O + S + other non-H atoms)\n"
+            "  - Exactly 2 nitrogen atoms, both must be donor atoms (pyridine-type or amine, not nitro or charged)\n"
+            "  - Single connected molecule\n"
             f"{_FORMAT}"
         ),
         constraints={
